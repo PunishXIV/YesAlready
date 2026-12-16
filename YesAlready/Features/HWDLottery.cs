@@ -13,13 +13,16 @@ public class HWDLottery : AddonFeature
 
     protected override unsafe void HandleAddonEvent(AddonEvent eventType, AddonArgs addonInfo)
     {
+        var addon = addonInfo.GetAddon<AddonHWDLottery>();
         switch (eventType)
         {
             case AddonEvent.PostSetup:
-                Callback.Fire(addonInfo.GetAddon<AtkUnitBase>(), true, 0, 1);
+                if (C.KupoOfFortuneSide == Side.Right)
+                    addon->SelectedIndex = 1;
+
+                Callback.Fire(&addon->AtkUnitBase, true, 0, 1);
                 break;
             case AddonEvent.PostUpdate:
-                var addon = addonInfo.GetAddon<AddonHWDLottery>();
                 if (addon->Stage == 3 && addon->CloseButton != null && addon->CloseButton->IsEnabled)
                     addon->CloseButton->Click();
                 break;
